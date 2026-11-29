@@ -3,6 +3,8 @@
 use DreiBot\Utils;
 use DreiBot\Logger;
 
+define('ROCKYBOTICE_EPISODE', true);
+
 require_once __DIR__ . '/../src/Utils.php';
 require_once __DIR__ . '/../src/Logger.php';
 
@@ -211,7 +213,7 @@ $platforms = [
             </a>
         <?php endforeach; ?>
 
-        <button @click="donateOpen = true" class="group relative overflow-hidden bg-zinc-800/50 p-4 rounded-lg border-b-4 border-amber-500 hover:border-amber-400 transition-all active:translate-y-1">
+        <button data-modal-trigger aria-haspopup="dialog" aria-controls="donateModal" @click="donateOpen = true" class="group relative overflow-hidden bg-zinc-800/50 p-4 rounded-lg border-b-4 border-amber-500 hover:border-amber-400 transition-all active:translate-y-1">
             <span class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-20 transition-all duration-300 pointer-events-none transform rotate-12 z-20">
                 <span class="border-2 border-amber-400 px-2 py-1 text-xl font-black uppercase text-amber-400">Top Secret</span>
             </span>
@@ -221,7 +223,7 @@ $platforms = [
             </div>
         </button>
 
-        <button @click="contactOpen = true" class="group relative overflow-hidden bg-zinc-800/50 p-4 rounded-lg border-b-4 border-blue-500 hover:border-blue-400 transition-all active:translate-y-1">
+        <button data-modal-trigger aria-haspopup="dialog" aria-controls="contactModal" @click="contactOpen = true" class="group relative overflow-hidden bg-zinc-800/50 p-4 rounded-lg border-b-4 border-blue-500 hover:border-blue-400 transition-all active:translate-y-1">
             <span class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-20 transition-all duration-300 pointer-events-none transform rotate-12 z-20">
                 <span class="border-2 border-blue-400 px-2 py-1 text-xl font-black uppercase text-blue-400">Eilt Sehr!</span>
             </span>
@@ -238,7 +240,7 @@ $platforms = [
             Ermittler: <a href="https://rondev.de" target="_blank" class="animate-ddf font-bold transition-all">RonDev</a>
           </div>
           <div class="flex gap-6">
-            <button @click="$dispatch('open-info-modal')" class="hover:text-white text-zinc-400 transition-colors underline decoration-zinc-800 underline-offset-4">Metadaten-Quelle</button>
+            <button data-modal-trigger aria-haspopup="dialog" aria-controls="infoModal" @click="$dispatch('open-info-modal')" class="hover:text-white text-zinc-400 transition-colors underline decoration-zinc-800 underline-offset-4">Metadaten-Quelle</button>
             <span>Stand: <?php echo date('d.m.Y'); ?></span>
           </div>
         </footer>
