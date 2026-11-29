@@ -1,7 +1,8 @@
 <?php
-// Fehleranzeige aktivieren
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+// Fehler werden protokolliert, aber nicht an HTTP-Aufrufer ausgegeben.
+ini_set('display_errors', '0');
+ini_set('display_startup_errors', '0');
+ini_set('log_errors', '1');
 error_reporting(E_ALL);
 
 // Konfiguration und Klassen laden
@@ -20,8 +21,15 @@ Logger::init($config);
 $provided = $_GET['secret'] ?? '';
 $expected = $config['cronjob_secret'] ?? '';
 
-if ($provided !== $expected) {
-    Logger::warn("Unberechtigter Zugriff auf cron.php mit Secret: '$provided'");
+if (!is_string($expected) || $expected === '' || $expected === 'DEIN_GEHEIMER_TOKENSTRING') {
+    Logger::error('Cronjob-Secret fehlt oder ist nicht konfiguriert.');
+    http_response_code(503);
+    echo "Cronjob nicht konfiguriert.";
+    exit;
+}
+
+if (!is_string($provided) || !hash_equals($expected, $provided)) {
+    Logger::warn('Unberechtigter Zugriff auf cron.php.');
     http_response_code(403);
     echo "Zugriff verweigert.";
     exit;

@@ -23,7 +23,10 @@
 ## 📋 Protokoll & Features
 * **Digitale Fallakte:** Detaillierte Ansicht jeder Folge inklusive Inhaltsanalyse und Beweisfoto (Cover).
 * **Funk-Schnittstellen:** Direkte Anbindung an Spotify, Apple Music, Deezer & Co.
-* **Archiv-Log:** Automatische Erfassung der zuletzt empfohlenen Fälle (`log.json`).
+* **Fallarchiv:** Durchsuchbare Akten mit Filtern nach Serie, Spezial und Kurzgeschichten; Seitenwechsel aktualisiert nur die Trefferliste.
+* **Zufallsfall:** Öffnet eine zufällig ausgewählte Fallakte aus dem Archiv.
+* **Empfehlungs-Archiv:** Modal in der Schaltkonsole mit den zehn neuesten Empfehlungen und einer Fragezeichen-Seitennavigation (`log.json`).
+* **Ermittlerausweis:** Erstellt im Browser eine personalisierte Ermittlerkarte mit Spezialgebiet als herunterladbare PNG-Datei.
 * **Responsives Design:** Optimiert für mobiles Equipment und Desktop-Rechner in der Zentrale.
 
 ---
